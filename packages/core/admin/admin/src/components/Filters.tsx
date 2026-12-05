@@ -187,9 +187,14 @@ const PopoverImpl = ({ zIndex }: { zIndex?: number }) => {
   }
 
   const handleSubmit = (data: FilterFormData) => {
-    const value = FILTERS_WITH_NO_VALUE.includes(data.filter) ? 'true' : (data.value ?? '');
+    const isBoolean = (options.find((f) => f.name === data.name)?.type as string) === 'boolean';
+    const value = FILTERS_WITH_NO_VALUE.includes(data.filter)
+      ? 'true'
+      : isBoolean
+        ? (data.value ?? false)
+        : (data.value ?? '');
 
-    if (!value) {
+    if (!isBoolean && !value) {
       return;
     }
 
